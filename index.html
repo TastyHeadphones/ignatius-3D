@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#211e19">
+  <title>St. Ignatius Church · Yotsuya, Tokyo</title>
+  <meta name="description" content="An interactive 3D visit to St. Ignatius Church in Yotsuya, Tokyo. Explore the oval sanctuary, three chapels and parish rooms.">
+  <link rel="icon" href="./assets/lotus.svg">
+  <link rel="preload" href="./assets/garamond.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/dm.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="visit" aria-label="3D church tour">
+    <div id="backdrop"></div>
+    <canvas id="scene" aria-label="Interactive room. Drag to look around, use W A S D to walk, or choose Rooms for other destinations." tabindex="0"></canvas>
+    <div class="veil"></div>
+    <div id="pins"></div>
+    <header>
+      <div class="brand">
+        <img src="./assets/lotus.svg" width="51" height="51" alt="">
+        <div>St. Ignatius Church<small>Yotsuya, Tokyo</small></div>
+      </div>
+      <nav aria-label="Tour controls">
+        <button class="pill" id="rooms" data-icon="grid" aria-haspopup="dialog">Rooms</button>
+        <button class="round glass" id="audio" data-icon="mute" aria-label="Play ambient music" aria-pressed="false"></button>
+        <button class="round glass" id="expand" data-icon="expand" aria-label="Full screen"></button>
+      </nav>
+    </header>
+    <section class="location" aria-label="Current room">
+      <div class="label" aria-live="polite" aria-atomic="true">
+        <div class="kicker"><span id="level"></span><i></i><span id="jp" lang="ja"></span><span id="imagined">Imagined</span></div>
+        <button id="info" aria-label="About this room"><span id="title"></span><span data-icon="info"></span></button>
+      </div>
+      <div class="paging">
+        <button class="round" id="prev" data-icon="left" aria-label="Previous room"></button>
+        <div class="counter"><span id="number"></span><span class="counter-track"><i></i></span><span id="total"></span></div>
+        <button class="round" id="next" data-icon="right" aria-label="Next room"></button>
+      </div>
+    </section>
+    <div id="tools">
+      <div id="hint"><span data-icon="mouse"></span><span id="hintText">Drag to look around</span></div>
+      <div class="bar glass" role="group" aria-label="View controls">
+        <button id="out" aria-label="Zoom out" data-icon="minus"></button>
+        <button id="in" aria-label="Zoom in" data-icon="plus"></button>
+        <i></i>
+        <button id="turn" aria-label="Auto-rotate" aria-pressed="false" data-icon="turn"></button>
+        <button id="reset" aria-label="Reset view" data-icon="reset"></button>
+        <i></i>
+        <button id="help" aria-label="Controls and credits" data-icon="help"></button>
+      </div>
+    </div>
+    <button id="plan" aria-haspopup="dialog" aria-label="Open floor plan">
+      <span id="mini"></span>
+      <span class="plan-label">Floor plan <span data-icon="northeast"></span></span>
+    </button>
+    <section id="feature" hidden>
+      <button class="close" aria-label="Close detail" data-icon="close"></button>
+      <h2></h2><figure hidden></figure><p></p>
+    </section>
+    <div id="loader" role="status"><img src="./assets/lotus.svg" alt="" width="58" height="58"><span>Entering the church</span></div>
+    <noscript>Please enable JavaScript to explore the church.</noscript>
+  </main>
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <div class="panel-top"><h2 id="panelTitle"></h2><button class="close" aria-label="Close" data-icon="close" autofocus></button></div>
+    <div id="panelContent"></div>
+  </dialog>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>
