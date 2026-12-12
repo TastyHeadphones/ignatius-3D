@@ -11,7 +11,7 @@ export function court(textures) {
     const h=z>0?9:13.65
     box(x,h/2,z,w,h,d,brick,'brick')
     for(let j=1;j<h;j+=3.6){
-      box(x,j+.84,z,w+.15,1.95,d+.15,glass)
+      box(x,j+.84,z,w+.15,1.95,d+.15,glass,'glazing')
       box(x,j+1.95,z,w+.48,.16,d+.48,granite)
       for(let i=-w/2;i<=w/2;i+=1.42)box(x+i,j+.84,z,.09,1.95,d+.2,bronze)
       for(let i=-d/2;i<=d/2;i+=1.45)box(x,j+.84,z+i,w+.2,1.95,.09,bronze)
@@ -21,7 +21,7 @@ export function court(textures) {
   const wall=(a,y,r=1)=>[-20+r*14*sin(a),y,-8+r*15*cos(a)]
   for(let j=0;j<144;j++){
     const a=tau*j/144,b=tau*(j+1)/144
-    quad('brick',brick,wall(a,0),wall(b,0),wall(b,13),wall(a,13),.176,7)
+    quad('brick',brick,wall(a,0),wall(b,0),wall(b,13),wall(a,13),.176,7,'brick',j*.176)
     if(j%12===4)beam(wall(a,1,1.003),wall(a,11.79,1.003),.73,.58,0x302c29)
   }
   for(let j=0;j<16;j++){
@@ -29,7 +29,7 @@ export function court(textures) {
     block(x,z,6.3,.64,a)
   }
   cylinder(-20,13,-8,15,.23,granite,'plain',96)
-  cylinder(-20,13.7,-8,11.5,1.27,glass,'plain',96)
+  cylinder(-20,13.7,-8,11.5,1.27,glass,'glazing',96)
   cylinder(-20,14.41,-8,11.74,.15,bronze,'plain',96)
   cylinder(15,13.83,1,7.5,3.74,0xeee6cd,'plaster',64)
   cylinder(15,15.8,1,7.67,.37,granite,'plain',64)
@@ -52,6 +52,7 @@ export function court(textures) {
   for(let j=0;j<23;j++)box(9.67,j*.092,6.1-j*.333,3.46,j*.184+.19,.341,granite,'stone')
   block(9.67,2.57,3.46,7.67)
   for(const s of [-1,1])beam([9.67+s*1.62,1,6.12],[9.67+s*1.62,5.19,-1.25],.065,.063,bronze)
+  for(const s of [-1,1])for(let j=0;j<6;j++)cylinder(9.67+s*1.62,j*.369+.53,6.1-j*1.332,.032,.99,bronze,'metal',10)
   mark('mary',9.6,4.65,-1.3)
   for(const [x,to] of [[-3.24,'xavier'],[3.54,'office']]){
     f.door(x,-14.27)
@@ -67,14 +68,26 @@ export function court(textures) {
     floor(x,.56,z,3.87,3.89,'garden',0x606335)
     cylinder(x,2.91,z,.23,5.82,0x6c492f,'wood',12,.12)
     block(x,z,4.12,4.11)
-    // Transparent clusters cut from garden foliage, in crossed planes.
-    for(let j=0;j<26;j++){
-      const a=tau*g.rng(),r=g.rng()*2.68,y=5.26+g.rng()*2.81-r*.74
-      const px=x+cos(a)*r,pz=z+sin(a)*r
-      beam([x,2.6,z],[px,y,pz],.09,.079,bronze,'wood')
-      for(const s of [0,tau/4])plane(px,y,pz,3,2.62,'leaves',0xffffff,a+s,'shade')
+    // Build branching crowns with small, overlapping sprays of leaves.
+    const height=5.1+g.rng()*1.75
+    for(let j=0;j<15;j++){
+      const a=j*2.4,span=.55+g.rng()*1.85
+      const y=height+.83-span*.66+g.rng()*.8
+      const px=x+cos(a)*span,pz=z+sin(a)*span
+      beam([x,y*.53,z],[px,y,pz],.087,.087,bronze,'wood')
+      for(let k=0;k<9;k++){
+        const b=k*2.4+j,r=g.rng()*.97
+        const cx=px+cos(b)*r,cz=pz+sin(b)*r,cy=y+g.rng()*1.75-r*.63
+        const col=cy>height+.46?0xfffcb7:cy>height-.21?0xc7d790:0x88966a
+        if(k%3===0)beam([px,y,pz],[cx,cy,cz],.029,.029,bronze,'wood')
+        plane(cx,cy,cz,1.48,1.31,'leaves',col,b)
+        floor(cx,cy-.12,cz,1.53,1.42,'leaves',col,b)
+      }
     }
-    for(let j=0;j<7;j++)f.plant(x-1.56+j*.52,z+1.49,.55,.82)
+    for(let j=0;j<16;j++){
+      const a=tau*j/16
+      plane(x+1.84*cos(a),.75,z+1.72*sin(a),1.76,.97,'leaves',0xa2bd74,a)
+    }
   }
   f.door(-11.2,4.58,.56,1.82)
   mark('cryptEntry',-10.8,1.56,5.1)

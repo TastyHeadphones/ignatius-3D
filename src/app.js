@@ -104,7 +104,7 @@ function draw(time){
   const camera=gpu.camera
   camera.position.copy(pos)
   camera.rotation.set(pitch,-yaw,0,'YXZ')
-  gpu.render(world,pointers.size>0||keys.size>0||!!fly||auto)
+  gpu.render(world)
   positionPins(camera)
   el('bearing')?.setAttribute('transform','rotate('+yaw*180/Math.PI+')')
   if(auto||keys.size||fly)invalidate()

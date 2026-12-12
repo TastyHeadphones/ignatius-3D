@@ -63,6 +63,7 @@ function lotus({quad,beam,cylinder,plane}){
 
 function perimeter(g,f){
   const {quad,box,plane,cylinder,beam,shade,mark}=g
+  let distance=0
   for(let k=0;k<12;k++){
     const angle=(k+.5)*step
     // The glass sits beyond a deep concrete reveal, beside each pier.
@@ -72,7 +73,9 @@ function perimeter(g,f){
       const a=angle+step*i/24,b=a+step/24
       const p=ring(a,0),q=ring(b,0)
       const len=Math.hypot(q[0]-p[0],q[2]-p[2])
-      quad('brick',0xb6a999,q,p,ring(a,height+.62),ring(b,height+.62),len/4.5,5.3)
+      // Maintain continuous courses across all 288 facets of the wall.
+      quad('brick',0xb6b1a8,q,p,ring(a,height+.62),ring(b,height+.62),len/4.5,5.3,'brick',-(distance+len)/4.5)
+      distance+=len
       quad('plain',0x39291d,ring(b,0,.996),ring(a,0,.996),ring(a,.16,.996),ring(b,.16,.996))
       quad('plain',0x534b41,ring(b,height-.3,.975),ring(a,height-.3,.975),ring(a,height+.1,.975),ring(b,height+.1,.975))
     }
@@ -113,9 +116,9 @@ function perimeter(g,f){
   mark('light',...ring(.43,13.68,.45),'feature')
   f.altar(0,-6.4,.105,3.44)
   shade(0,-6.4,9.5,9.5)
-  cylinder(0,.05,-6.4,3.33,.10,0xc9b79a,'plaster',96)
-  cylinder(0,.105,-6.4,3.19,.01,0xeee0c9,'plaster',96)
-  cylinder(0,.113,-6.4,2.87,.008,0xdac7a9,'plaster',96)
+  cylinder(0,.05,-6.4,3.33,.10,0xc9b79a,'marble',96)
+  cylinder(0,.105,-6.4,3.19,.01,0xeee0c9,'marble',96)
+  cylinder(0,.113,-6.4,2.87,.008,0xdac7a9,'marble',96)
   f.lectern(-4.62,-7.27,.19)
   for(const s of [-1,1]){
     for(let i=0;i<5;i++)f.chair(s*(5.37+i*.73),-11.3+i*.32,-s*.3)
@@ -125,11 +128,11 @@ function perimeter(g,f){
       cylinder(x,.06,-10.1,.161,.12,0xd1ab66,'metal')
       f.candle(x,1.06,-10.1,.38+j*.16)
     }
-    f.plant(s*3.76,-10.2,0,1.12)
+    f.plant(s*3.76,-10.2,0,1.21,true)
   }
-  box(4.54,1,-11.2,.84,2,.71,0xe2dac4,'plaster')
+  box(4.54,1,-11.2,.84,2,.71,0xe2dac4,'marble')
   box(4.54,1.59,-10.83,.57,.55,.04,0xb79246,'metal')
-  beam([0,1.16,-6.73],[0,1.59,-6.33],.016,.016,0x302822)
+  beam([0,1.135,-6.73],[0,1.59,-6.33],.016,.016,0x302822)
   mark('front',0,.04,1.94,'walk')
 }
 
@@ -172,7 +175,7 @@ function gallery(g){
 
 export function nave(textures,organ){
   const g=build(textures,[width,depth,height,1]),f=furnish(g)
-  g.floor(0,0,0,41,31,'stone',0x605e5b,0,4.7)
+  g.floor(0,0,0,41,31,'stone',0x65696c,0,4.7)
   lotus(g)
   perimeter(g,f)
   gallery(g)
@@ -184,7 +187,7 @@ export function nave(textures,organ){
       const count=Math.max(1,Math.round((max-min)*r/1.9)), angle=(max-min)/count
       for(let i=0;i<count;i++){
         const t=min+(i+.5)*angle
-        for(const s of [-1,1]) f.pew(s*sin(t)*r,cos(t)*r-6.4,s*t,2*r*Math.tan(angle/2)-.028,true,0xa5653a)
+        for(const s of [-1,1]) f.pew(s*sin(t)*r,cos(t)*r-6.4,s*t,2*r*Math.tan(angle/2)-.028,true,0x96592f)
       }
     }
   }

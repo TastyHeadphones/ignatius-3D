@@ -27,6 +27,17 @@ The deployed site is static. All images, fonts and the Three.js module are local
 - Run `npm test` with Node 22 or newer to construct every scene and verify geometry, initial positions, previews, points of interest and route connectivity.
 - Pushes to `main` run the [Pages workflow](.github/workflows/pages.yml). It checks the modules and tests before publishing the HTML, stylesheet, source modules, assets and vendor directory.
 
+## Rendering and visual checks
+
+The tour uses procedurally generated oak, slate, brick, plaster and travertine textures up to 2048 pixels wide. The browser draws the stained glass from photo samples and procedural patterns. WebGL 2 adds surface relief, room-specific shadows and soft reflections. The renderer keeps color and depth at the same resolution throughout camera movement to prevent dark bands.
+
+The following tools are optional. Run them from the project root.
+
+- `node scripts/surfaces.mjs` rebuilds the five seamless WebP textures using ImageMagick 7.
+- For browser checks, install Playwright with `npm install --no-save --package-lock=false playwright` and `npx playwright install chromium`. Start the local server on port 8080 or set `TOUR_URL` to the full tour URL with a trailing slash.
+- `node scripts/check-motion.cjs` compares frames at the same camera position during a drag and after release at desktop and phone resolutions.
+- `node scripts/previews.cjs` captures all 27 room previews using Chromium and ImageMagick 7. Pass room IDs to update a subset, for example `node scripts/previews.cjs sanctuary mary`.
+
 ## What the model represents
 
 The church's [visitor guide and plans](https://ignatius.gr.jp/images/info/about_stignatius_church.pdf) and [architectural introduction](https://ignatius.gr.jp/info/stignatius.html) informed the sanctuary, chapels, organ gallery, courtyard and first two floors. Other references include the parish [English bulletin](https://www.stignatius.jp/files/2024/202409_11Bulletin.pdf), [Magis on Arrupe Hall](https://ignatius.gr.jp/news/magis/magis-202210.pdf), [course listings](https://ignatius.gr.jp/classes/primer_class.html) and [formation groups](https://ignatius.gr.jp/classes/cultivate_class.html).

@@ -27,13 +27,14 @@ const sides={
 }
 export function interior(textures,id){
   const [w,d,h]=sizes[id]
-  const g=build(textures,[w,d,h,0]),f=furnish(g)
-  const {box,plane,cylinder,quad,beam,mark,block,floor,shade}=g
-  const {door,altar,candle,chair,table,lectern,shelf,plant,frame,pew,cross}=f
   const oak=0xbc7944, dark=0x6b432c, brass=0xc29755, ivory=0xfff8e5
   const isCrypt=['crypt','columbarium','cryptEntry'].includes(id)
   const church=['vestibule','mary','xavier','reconciliation','sacristy'].includes(id)
   const wall=id==='xavier'?0xb07749:isCrypt?0xc9ae8c:id==='mary'?0xfaf4e2:0xe7dfcc
+  const light=id==='mary'?3:id==='xavier'?4:church||isCrypt?5:0
+  const g=build(textures,[w,d,h,light]),f=furnish(g)
+  const {box,plane,cylinder,quad,beam,mark,block,floor,shade}=g
+  const {door,altar,candle,chair,table,lectern,shelf,plant,frame,pew,cross}=f
   const woodFloor=(!church||id==='xavier') && !isCrypt
   let start=[0,1.61,d-.86,0,h>5?.095:-.054]
   function portal(link,x,z,a=0,width=2.2){
@@ -91,12 +92,16 @@ export function interior(textures,id){
     plane(...along(x,y,z,a,0,0,.08),b,t,'saint'+i%4,ivory,a,'glow')
   }
   if(woodFloor){
-    for(let j=0;j<Math.ceil(d*9);j++){
-      const z=-d+j*.224
-      floor(0,.001,z,w*2,.222,'wood',j%3?0xb88354:0xc78f59,0,2.5)
+    for(let j=0;j<Math.ceil(d*2/.195);j++){
+      const z=-d+(j+.5)*.195
+      for(let x=-w;x<w;){
+        const len=Math.min(w-x,x===-w?.5+((j*1.357)%1.5):1.92)
+        floor(x+len/2,0,z,len-.002,.193,'wood',[0xc59a70,0xb6885c,0xbc9367,0xb58b60][(j+Math.floor(x+w))%4],0,1.93)
+        x+=len
+      }
     }
-  }
-  floor(0,0,0,w*2,d*2,'stone',woodFloor?dark:0xcac0ad,0,4)
+    floor(0,-.015,0,w*2,d*2,'plain',dark)
+  }else floor(0,0,0,w*2,d*2,'stone',0xcac0ad,0,4)
   for(const s of [-1,1]){
     const texture=id==='vestibule'?'brick':'plaster'
     box(0,h/2,s*(d+.105),w*2+.3,h,.21,wall,texture)
@@ -150,7 +155,7 @@ export function interior(textures,id){
     altar(0,-7.09)
     lectern(-3,-6.5)
     for(const s of [-1,1]){
-      plant(s*3.55,-7.8,0,1.41)
+      plant(s*3.55,-7.8,0,1.41,true)
       for(let j=0;j<10;j++)for(let i=0;i<8;i++)chair(s*(1.57+i*.62),-3.84+j*1.051,0,0xa95f33)
     }
     start=[0,1.79,8.1,0,.069]
@@ -180,7 +185,7 @@ export function interior(textures,id){
     lectern(-2.58,-3.44)
     for(const s of [-1,1]){
       cylinder(s*4,1.86,-4.13,.48,3.72,0xd9c49d,'plaster')
-      plant(s*3.45,-3.15,0,1.29)
+      plant(s*3.45,-3.15,0,1.17,true)
       for(let j=0;j<5;j++)for(let i=0;i<5;i++)chair(s*(1.18+i*.72),-1.54+j*1.05)
     }
   }else if(id==='cryptEntry'){
@@ -242,7 +247,8 @@ export function interior(textures,id){
       for(const s of [-1,1])for(const z of [-3,1.45]){
         desks(s*2.55,z,3,2.86)
         for(let i=-1;i<=1;i++)chair(s*2.55+i*.94,z-.77,pi)
-        cylinder(s*2.55,1.03,z,.03,.51,brass,'metal')
+        cylinder(s*2.55,.809,z,.131,.052,brass,'metal',22,.086)
+        cylinder(s*2.55,1.03,z,.017,.51,brass,'metal')
         cylinder(s*2.55,1.26,z,.237,.23,0x30574b,'plain',24,.13)
         plane(s*2.55,1.124,z+.07,.65,.62,'flare')
       }
